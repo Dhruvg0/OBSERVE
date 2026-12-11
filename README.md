@@ -133,4 +133,9 @@ AI assistance was used in literature screening, implementation, analysis and dra
 
 ## License
 
-A software license has not yet been selected. Review the repository's ownership, dependency licenses and dataset terms before applying an open-source license. The original dataset is governed by its own terms.
+The source code is released under the [MIT License](LICENSE).
+
+The associated [research report](https://doi.org/10.5281/zenodo.25081053)
+is licensed under CC BY 4.0.
+
+Third-party datasets remain subject to their respective licenses.
