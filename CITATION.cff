@@ -1,20 +1,31 @@
 cff-version: 1.2.0
-message: "If you use OBSERVE in your research, please cite the associated research report."
+
+message: "If you use OBSERVE or its experimental findings in your research, please cite the associated research report."
+
 title: "OBSERVE"
 type: software
+
 authors:
   - given-names: Dhruv
     family-names: Puri
-    affiliation: Independent Researcher
+    affiliation: "Independent Researcher"
+
 version: "0.4.0"
 date-released: 2026-12-11
+license: MIT
+
 repository-code: "https://github.com/Dhruvg0/OBSERVE"
+
+abstract: "An empirical research framework for evaluating graph and tabular learning under partial transaction observability, evidence degradation, and constrained investigation budgets."
+
 keywords:
   - Machine Learning
   - Graph Neural Networks
   - Anti-Money Laundering
   - Partial Observability
+  - Financial Transaction Classification
   - Negative Results
+  - Empirical Research
   - Reproducible Research
 
 preferred-citation:
@@ -23,11 +34,9 @@ preferred-citation:
   authors:
     - given-names: Dhruv
       family-names: Puri
-      affiliation: Independent Researcher
+      affiliation: "Independent Researcher"
   year: 2026
   month: 12
-  institution:
-    name: Independent Research
   publisher:
     name: Zenodo
   doi: "10.5281/zenodo.25081053"

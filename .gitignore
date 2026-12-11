@@ -1,13 +1,19 @@
+# Python cache
 __pycache__/
 .pytest_cache/
 *.py[cod]
-Dataset/
-data/
-results/*
-!results/smoke/
-.venv/
 
-!results/.gitkeep
+# Virtual environments
+.venv/
+venv/
+
+# Local datasets
+/Dataset/
+/data/
+
+# Generated experiment outputs
+/results/*
+!/results/.gitkeep
 
 # Internal research documentation
 research/CARE_LITERATURE.md

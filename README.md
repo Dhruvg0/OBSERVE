@@ -3,11 +3,44 @@
 **Graph–tabular learning under partial transaction observability**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25081053.svg)](https://doi.org/10.5281/zenodo.25081053)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-graph%20learning-EE4C2C)](https://pytorch.org/) [![XGBoost](https://img.shields.io/badge/XGBoost-tabular%20learning-176B37)](https://xgboost.readthedocs.io/) [![Status](https://img.shields.io/badge/status-exploratory%20research-lightgrey)](#research-status)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Graph%20Learning-EE4C2C)](https://pytorch.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-Tabular%20Learning-176B37)](https://xgboost.readthedocs.io/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Exploratory%20Research-lightgrey)](#research-status)
 
-OBSERVE is an independent research codebase for evaluating financial transaction classifiers when historical evidence is incomplete. It provides a chronological evaluation pipeline, graph and tabular baselines, controlled observation mechanisms, matched-capacity alert ranking and reproducible analysis of model complementarity.
+OBSERVE is an independent research framework for evaluating financial
+transaction classifiers under incomplete historical evidence, degraded
+observability, and constrained investigation budgets.
 
-The project investigates whether graph-derived evidence can improve a strong tabular review queue under degraded observations. It also evaluates **CARE** (Counterfactual Alert Reallocation under Evidence Degradation), an experimental pairwise alert replacement policy. CARE did not satisfy its primary evaluation criterion; the repository preserves this negative result rather than claiming a performance breakthrough.
+It provides a chronological evaluation pipeline, graph and tabular
+baselines, controlled observation mechanisms, matched-capacity alert
+ranking, and reproducible analysis of model complementarity.
+
+The project also investigates **CARE** (Counterfactual Alert Reallocation
+under Evidence Degradation), an experimental pairwise alert replacement
+policy designed to exploit complementary graph-derived evidence.
+
+CARE did not satisfy its primary evaluation criterion. This repository
+preserves the negative result, experimental evidence, and associated
+methodological limitations rather than claiming a performance breakthrough.
+
+## Publication
+
+**When Complementary Models Fail to Improve Detection: Graph–Tabular
+Alert Reallocation under Partial Observability in Anti-Money Laundering**
+
+Dhruv Puri, 2026.
+
+- **Publisher:** Zenodo
+- **Resource type:** Independent research report
+- **DOI:** [10.5281/zenodo.25081053](https://doi.org/10.5281/zenodo.25081053)
+- **Full report:** [Read on Zenodo](https://zenodo.org/records/25081053)
+- **Report license:** CC BY 4.0
+- **Peer-review status:** Not peer-reviewed
+
+This repository accompanies the published report and contains the
+implementation, experimental artifacts, and analysis pipeline.
 
 ## Research questions
 
@@ -20,16 +53,35 @@ The project investigates whether graph-derived evidence can improve a strong tab
 
 | Component | Configuration |
 | --- | --- |
-| Benchmark | IBM AMLworld HI-Small (synthetic financial transactions) |
-| Dataset | 5,078,345 transactions; 5,177 labelled positives |
-| Test partition | 1,015,882 transactions; 1,798 labelled positives |
+| Benchmark | IBM AMLworld HI-Small |
+| Data characteristics | Synthetic financial transactions |
+| Dataset | 5,078,345 transactions |
+| Labelled positives | 5,177 |
+| Test partition | 1,015,882 transactions |
+| Test positives | 1,798 |
 | Training seeds | 42, 43, 44 |
 | Observation proxies | Random removal, cross-bank, bank-silo, sender-local-silo, delayed history |
 | Review capacities | 0.5%, 1%, 5% of test transactions |
-| Classifiers | XGBoost, GraphSAGE, GIN; conventional fusion and gating baselines |
+| Classifiers | XGBoost, GraphSAGE, GIN |
+| Additional baselines | Conventional fusion, stacking and gating |
 | Evaluation | AP, ROC-AUC, calibration, fixed-budget recall, net gain, paired temporal-block intervals |
 
-The v0.4 protocol uses chronological train/meta-fit/validation/test partitions. Graph construction uses strictly earlier timestamp blocks and bounded historical windows. The observation proxies are controlled simulations, not actual bank visibility records.
+The v0.4 protocol uses chronological train/meta-fit/validation/test
+partitions. Graph construction uses strictly earlier timestamp blocks
+and bounded historical windows.
+
+The observation proxies are controlled simulations, not actual bank
+visibility records.
+
+### Experimental coverage
+
+| Study | Evaluations | Correctness checks |
+| --- | ---: | ---: |
+| v0.3 — Baseline observability study | 585 | 249 |
+| v0.4 — CARE policy study | 4,554 | 69 |
+
+Evaluation counts represent correlated experimental configurations,
+not independent statistical repetitions.
 
 ## Selected results
 
@@ -45,11 +97,14 @@ Mean average precision under full bounded history:
 | Transaction-only XGBoost | 0.005333 |
 | Logistic regression | 0.003179 |
 
-At 50% random history removal, transaction-only XGBoost overtook both tested GNNs. Historical XGBoost remained the strongest model in most evaluated conditions.
+At 50% random history removal, transaction-only XGBoost overtook both
+tested GNNs. Historical XGBoost remained the strongest model in most
+evaluated conditions.
 
 ### Fixed-budget policy study (v0.4)
 
-Mean net change in labelled positive detections relative to the historical XGBoost queue, at identical review capacities:
+Mean net change in labelled positive detections relative to the
+historical XGBoost queue, at identical review capacities:
 
 | Method | 0.5% | 1% | 5% |
 | --- | ---: | ---: | ---: |
@@ -58,84 +113,277 @@ Mean net change in labelled positive detections relative to the historical XGBoo
 | Context stacking | -5.86 | +2.38 | +7.74 |
 | Tuned historical XGBoost | -0.89 | +4.32 | +5.94 |
 
-At the pre-specified primary capacity of 5%, CARE failed the exploratory success criterion. Its mean gain under held-out observation mechanisms was -2.37. The post-hoc capacity-constrained pair oracle had a mean opportunity of +194.02, indicating that our learned policy did not reliably identify useful replacements. Oracles use labels and are diagnostic, not deployable competitors.
+At the pre-specified primary capacity of 5%, CARE failed the
+exploratory success criterion.
 
-See [research findings](docs/findings.md) and [archived results](artifacts/) for provenance, limitations and analysis. Results are descriptive averages over correlated experimental conditions, not independent repetitions or evidence of statistical superiority.
+Its mean gain under held-out observation mechanisms was -2.37.
+The post-hoc capacity-constrained pair oracle had a mean opportunity
+of +194.02, indicating that the learned policy did not reliably
+identify useful alert replacements.
+
+Oracles use ground-truth labels and are diagnostic, not deployable
+competitors.
+
+### Key findings
+
+- Historical tabular features provided a strong baseline under the
+  evaluated observation mechanisms.
+- Graph and tabular predictions exhibited label-informed complementarity.
+- Complementarity alone did not guarantee reliable fixed-budget
+  detection improvements.
+- CARE produced descriptive gains at smaller review capacities but
+  failed its primary evaluation criterion.
+- Oracle opportunities substantially exceeded the gains achieved by
+  the learned replacement policy.
+
+These findings are conditional on the evaluated benchmark, models,
+and experimental design. They do not establish general superiority
+of tabular models over graph neural networks.
+
+See [research findings](docs/findings.md) and
+[archived results](artifacts/) for provenance, limitations, and analysis.
 
 ## Getting started
 
-Python 3.11 is recommended. A CPU is sufficient for the synthetic fixture; full-dataset evaluation is computationally substantial. No paid API is required.
+### Requirements
+
+- Python 3.11 recommended
+- Conda or another Python environment manager
+- CPU-compatible execution environment
+- IBM AMLworld HI-Small dataset for full experiments
+
+No paid API or external inference service is required.
+
+### Installation
 
 ```bash
+git clone https://github.com/Dhruvg0/OBSERVE.git
+cd OBSERVE
+
 conda create -n observe python=3.11 -y
 conda activate observe
+
 python -m pip install -r requirements.txt
+```
+
+### Run tests
+
+```bash
 python -m pytest -q
 ```
 
-Run a small software-validation fixture without downloading data:
+### Software-validation fixture
+
+Run a small synthetic fixture without downloading the AMLworld dataset:
 
 ```bash
 python -m observe.study --epochs 1 --seeds 42 --repeats 1 --bootstrap 20 --max-rows 6000 --batch-size 128 --history-size 256 --bootstrap-block 256 --out results/smoke
 ```
 
-The synthetic fixture checks software behavior; it is not scientific evidence.
+The synthetic fixture validates software behaviour. It is not
+scientific evidence for the reported findings.
+
+## Reproducibility
 
 ### Reproduce the full experiment
 
-Download `HI-Small_Trans.csv` from the [IBM AMLworld dataset](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) and place it in `Dataset/`. The dataset itself is not distributed here.
+Download `HI-Small_Trans.csv` from the
+[IBM AMLworld dataset](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)
+and place it in `Dataset/`.
+
+The original dataset is not distributed with this repository.
 
 ```bash
 python -m observe.study --csv Dataset/HI-Small_Trans.csv --out results/aml-v04
 ```
 
-The recorded full run took approximately 3 hours 26 minutes on CPU. Runtime varies with hardware and software. Repeat the same command to resume an interrupted run with compatible local checkpoints. Do not load checkpoints from untrusted sources. Consult the [experiment guide](docs/experiment-guide.md) for configuration, output definitions and replication options.
+The recorded full v0.4 run took approximately 3 hours and 26 minutes
+on CPU. Runtime varies with hardware and software configuration.
 
-### Reproduce the reported post-hoc analysis without retraining
+Repeat the same command to resume an interrupted run with compatible
+local checkpoints.
+
+Do not load checkpoints from untrusted sources.
+
+See the [experiment guide](docs/experiment-guide.md) for configuration,
+output definitions, and replication options.
+
+### Reproduce the reported analysis without retraining
+
+The archived reports allow the post-hoc analysis to be regenerated
+without downloading the original dataset or retraining the models.
 
 ```bash
 python analysis/analyze.py artifacts/v0.3-report.zip artifacts/v0.4-report.zip
 ```
 
-The script regenerates figures and tables in `analysis/` using archived aggregate reports. No original dataset or trained models are needed for this step.
+### Experimental artifacts
 
-## Repository layout
+| Artifact | Description |
+| --- | --- |
+| [v0.3 report](artifacts/v0.3-report.zip) | Baseline observability experiment |
+| [v0.4 report](artifacts/v0.4-report.zip) | CARE fixed-budget policy experiment |
+| [Analysis pipeline](analysis/analyze.py) | Post-hoc analysis and figure generation |
+| [Derived results](analysis/derived/) | Processed experimental summaries |
+| [Figures](analysis/figures/) | Research visualizations |
+
+Exact numerical replication may depend on library versions,
+hardware, and numerical execution settings.
+
+## Repository structure
 
 ```text
 OBSERVE/
-├── observe/          # Data, temporal graphs, models, CARE, training and evaluation
-├── tests/            # Pipeline and policy correctness tests
-├── notebooks/        # Notebook entry point
-├── research/         # Protocols, decisions, historical verification logs
-├── analysis/         # Reproducible post-hoc analysis, figures and tables
-├── artifacts/        # Curated v0.3 and v0.4 aggregate reports
-├── docs/             # Experiment guide, findings and contribution notes
-├── results/          # Local generated outputs (ignored by Git)
+├── observe/              # Core research implementation
+│   ├── care.py           # CARE policy
+│   ├── care_run.py       # CARE experimental pipeline
+│   ├── data.py           # Dataset processing
+│   ├── evaluation.py     # Evaluation metrics
+│   ├── graph.py          # Temporal graph construction
+│   ├── models.py         # Model architectures
+│   ├── reporting.py      # Experimental reporting
+│   ├── run.py            # Baseline experiments
+│   ├── study.py          # Study orchestration
+│   └── training.py       # Training pipeline
+├── tests/                # Pipeline and policy correctness tests
+├── notebooks/            # Notebook entry point
+├── research/             # Research records and experimental registry
+├── analysis/
+│   ├── analyze.py        # Reproducible post-hoc analysis
+│   ├── derived/          # Derived experimental results
+│   └── figures/          # Research figures
+├── artifacts/            # Archived experimental reports
+├── docs/                 # Research and reproduction documentation
+├── results/              # Local generated outputs
 ├── pyproject.toml
 ├── requirements.txt
 ├── CITATION.cff
+├── LICENSE
 └── README.md
 ```
 
+## Research limitations
+
+- The evaluation uses a single synthetic financial transaction benchmark.
+- External dataset validation has not been performed.
+- The test partition was inspected during earlier research iterations.
+- Observation mechanisms approximate incomplete evidence and do not
+  represent verified institutional visibility constraints.
+- Experimental configurations are correlated and must not be treated
+  as independent statistical samples.
+- CARE's empirical validation guard does not guarantee positive
+  utility on unseen data.
+- The task concerns transaction classification, not network-level
+  money laundering adjudication.
+- The results do not establish methodological novelty or general
+  superiority over existing approaches.
+
 ## Research status
 
-Exploratory research, not peer-reviewed or a verified novel method. The benchmark is synthetic, the test partition has been inspected in earlier iterations, and external validation is outstanding. The task is transaction classification, not network-level laundering adjudication or live deployment. CARE's empirical validation guard does not guarantee safety or positive test utility. This project is not intended to make real-world financial enforcement decisions.
+**Exploratory research — completed experimental study.**
+
+The current repository documents the completed experimental investigation,
+including its negative findings and methodological limitations.
+
+The associated report is publicly archived on Zenodo but has not
+undergone peer review.
+
+The implementation is intended for research, reproducibility, and
+educational purposes. It is not intended for production deployment or
+real-world financial enforcement decisions.
+
+## Documentation
+
+- [Research findings](docs/findings.md)
+- [Experiment guide](docs/experiment-guide.md)
+- [Experimental artifacts](artifacts/)
+- [Analysis pipeline](analysis/)
+- [Contribution guidelines](docs/contributing.md)
+- [Experiment registry](research/EXPERIMENT_REGISTRY.csv)
 
 ## Citation
 
-If you use this software, please cite the repository release (see [CITATION.cff](CITATION.cff)). For the benchmark itself, cite Altman et al., *Realistic Synthetic Financial Transactions for Anti-Money Laundering Models*, NeurIPS 2023 ([paper](https://papers.nips.cc/paper/2023/hash/5f38404edff6f3f642d6fa5892479c42-Abstract-Datasets_and_Benchmarks.html)).
+If you use OBSERVE, its implementation, or its experimental findings
+in your research, please cite the associated research report:
 
-## Author and disclosure
+> Puri, D. (2026). When Complementary Models Fail to Improve Detection:
+> Graph–Tabular Alert Reallocation under Partial Observability in
+> Anti-Money Laundering. Zenodo.
+> https://doi.org/10.5281/zenodo.25081053
 
-**Dhruv Puri** — Independent Researcher, India.
+### BibTeX
 
-AI assistance was used in literature screening, implementation, analysis and drafting documentation. Experimental execution was performed by the researcher; the archived reports document the runs. Users should independently verify the methodology and reported conclusions.
+```bibtex
+@techreport{puri2026observe,
+  author      = {Puri, Dhruv},
+  title       = {When Complementary Models Fail to Improve Detection:
+                 Graph--Tabular Alert Reallocation under Partial
+                 Observability in Anti-Money Laundering},
+  year        = {2026},
+  institution = {Independent research},
+  type        = {Research report},
+  doi         = {10.5281/zenodo.25081053},
+  url         = {https://doi.org/10.5281/zenodo.25081053}
+}
+```
+
+Machine-readable citation metadata is available in
+[CITATION.cff](CITATION.cff).
+
+### Dataset attribution
+
+For the underlying benchmark, cite Altman et al.,
+*Realistic Synthetic Financial Transactions for Anti-Money Laundering
+Models*, NeurIPS 2023.
+
+- [Original paper](https://papers.nips.cc/paper/2023/hash/5f38404edff6f3f642d6fa5892479c42-Abstract-Datasets_and_Benchmarks.html)
+- [IBM AML Data repository](https://github.com/IBM/AML-Data)
+- [AMLworld dataset](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)
+
+## Contributing
+
+Contributions that improve reproducibility, implementation correctness,
+documentation, or independent experimental validation are welcome.
+
+See [contribution guidelines](docs/contributing.md).
+
+Reported findings should be supported by experimental evidence,
+and negative results should be preserved.
+
+## Author
+
+**Dhruv Puri**
+
+Independent Researcher, India.
+
+- [GitHub](https://github.com/Dhruvg0)
+- [Research publication](https://doi.org/10.5281/zenodo.25081053)
+
+## AI-assistance disclosure
+
+OpenAI ChatGPT was used extensively to assist with research ideation,
+literature screening, experimental design, generation and revision of
+the Python implementation, analysis of saved outputs, mathematical
+formulation, and manuscript drafting and editing.
+
+The author directed the investigation, executed the full-dataset
+experiments locally, and supplied the experimental archives.
+
+Responsibility for the methodology, implementation, citations,
+reported findings, and conclusions remains with the author.
+
+Users are encouraged to independently verify the implementation
+and experimental conclusions.
 
 ## License
 
 The source code is released under the [MIT License](LICENSE).
 
 The associated [research report](https://doi.org/10.5281/zenodo.25081053)
-is licensed under CC BY 4.0.
+is licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-Third-party datasets remain subject to their respective licenses.
+Third-party datasets and dependencies remain subject to their
+respective licenses.
+
+Copyright © 2026 Dhruv Puri.
