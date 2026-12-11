@@ -1,0 +1,11 @@
+id,description,dataset,status,artifact
+E01,v0.2 first real pilot,AMLworld HI-Small 1M,completed,user aml-v02.zip
+E02,v0.3 unit tests,Synthetic and generated AML-schema CSV,completed,research/TEST_LOG.txt
+E03,v0.3 paired two-seed smoke,Synthetic 3000 rows,completed,results/smoke/report.zip
+E04,v0.3 seed resume,Synthetic 3000 rows,completed,research/RESUME_TEST_LOG.txt
+E05,v0.3 consolidated full experiment,AMLworld HI-Small,completed,user report.zip
+E06,v0.4 unit tests,Synthetic fixtures,completed,research/V04_TEST_LOG.txt
+E07,v0.4 full two-seed smoke,Synthetic 6000 rows,completed,research/V04_SMOKE_LOG.txt
+E08,v0.4 condition-level resume,Synthetic 6000 rows,completed,research/V04_RESUME_LOG.txt
+E09,v0.4 replication wrapper,Two generated AML-schema CSVs,completed,research/V04_REPLICATION_LOG.txt
+E10,v0.4 CARE full study,AMLworld HI-Small,pending,results/aml-v04/report.zip

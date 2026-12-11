@@ -1,0 +1,18 @@
+{
+  "fixture": "synthetic 6000 rows; not scientific evidence",
+  "seeds": [
+    42,
+    43
+  ],
+  "unit_tests_passed": 22,
+  "resume_verified": true,
+  "two_csv_fixture_replication_verified": true,
+  "alert_metrics_rows": 1794,
+  "ranking_metrics_rows": 442,
+  "invariants_rows": 28,
+  "invariants_passed": 28,
+  "care_comparisons_rows": 260,
+  "block_alert_metrics_rows": 104,
+  "pair_diagnostics_rows": 676,
+  "oracle_complementarity_rows": 78
+}

@@ -1,0 +1,50 @@
+Partition audit: {'train': {'rows': 1500, 'positives': 69, 'start': '0', 'end': '1499'}, 'calibration': {'rows': 450, 'positives': 18, 'start': '1500', 'end': '1949'}, 'validation': {'rows': 450, 'positives': 23, 'start': '1950', 'end': '2399'}, 'test': {'rows': 600, 'positives': 25, 'start': '2400', 'end': '2999'}}
+WARNING: fewer than 100 positives in a split. Exploratory evidence only.
+  sage epoch 1/1: loss=1.33273
+  gin epoch 1/1: loss=1.32083
+Seed 42: full 0, repeat 1 complete
+Seed 42: random 0.5, repeat 1 complete
+Seed 42: random 0.5, repeat 2 complete
+Seed 42: random 1, repeat 1 complete
+Seed 42: cross_bank 0.5, repeat 1 complete
+Seed 42: cross_bank 0.5, repeat 2 complete
+Seed 42: cross_bank 1, repeat 1 complete
+Seed 42: cross_bank 1, repeat 2 complete
+Seed 42: bank_silo 0.5, repeat 1 complete
+Seed 42: bank_silo 0.5, repeat 2 complete
+Seed 42: bank_silo 1, repeat 1 complete
+Seed 42: bank_silo 1, repeat 2 complete
+Seed 42: local_silo 0.5, repeat 1 complete
+Seed 42: local_silo 0.5, repeat 2 complete
+Seed 42: local_silo 1, repeat 1 complete
+Seed 42: local_silo 1, repeat 2 complete
+Seed 42: delay 0.5, repeat 1 complete
+Seed 42: delay 1, repeat 1 complete
+Seed 42: ablation no_topology, repeat 1 complete
+Seed 42: ablation no_statistics, repeat 1 complete
+Seed 42: ablation no_history, repeat 1 complete
+  sage epoch 1/1: loss=1.31624
+  gin epoch 1/1: loss=1.33932
+Seed 43: full 0, repeat 1 complete
+Seed 43: random 0.5, repeat 1 complete
+Seed 43: random 0.5, repeat 2 complete
+Seed 43: random 1, repeat 1 complete
+Seed 43: cross_bank 0.5, repeat 1 complete
+Seed 43: cross_bank 0.5, repeat 2 complete
+Seed 43: cross_bank 1, repeat 1 complete
+Seed 43: cross_bank 1, repeat 2 complete
+Seed 43: bank_silo 0.5, repeat 1 complete
+Seed 43: bank_silo 0.5, repeat 2 complete
+Seed 43: bank_silo 1, repeat 1 complete
+Seed 43: bank_silo 1, repeat 2 complete
+Seed 43: local_silo 0.5, repeat 1 complete
+Seed 43: local_silo 0.5, repeat 2 complete
+Seed 43: local_silo 1, repeat 1 complete
+Seed 43: local_silo 1, repeat 2 complete
+Seed 43: delay 0.5, repeat 1 complete
+Seed 43: delay 1, repeat 1 complete
+Seed 43: ablation no_topology, repeat 1 complete
+Seed 43: ablation no_statistics, repeat 1 complete
+Seed 43: ablation no_history, repeat 1 complete
+Complete: results/smoke
+Upload report: results/smoke/report.zip

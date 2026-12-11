@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+Dataset/
+data/
+results/*
+!results/smoke/
+.venv/
+
+!results/.gitkeep
+
+# Internal research documentation
+research/CARE_LITERATURE.md
+research/CARE_PROTOCOL.md
+research/PROJECT_STATE.md
+research/DECISIONS.md
+research/RESEARCH_LOG.md
+
+# Internal testing and environment logs
+research/*.txt
+research/ENVIRONMENT.json

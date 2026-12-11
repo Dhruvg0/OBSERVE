@@ -1,0 +1,6 @@
+Partition audit: {'train': {'rows': 1500, 'positives': 69, 'start': '0', 'end': '1499'}, 'calibration': {'rows': 450, 'positives': 18, 'start': '1500', 'end': '1949'}, 'validation': {'rows': 450, 'positives': 23, 'start': '1950', 'end': '2399'}, 'test': {'rows': 600, 'positives': 25, 'start': '2400', 'end': '2999'}}
+WARNING: fewer than 100 positives in a split. Exploratory evidence only.
+Seed 42: already complete
+Seed 43: already complete
+Complete: results/smoke
+Upload report: results/smoke/report.zip

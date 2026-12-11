@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use OBSERVE in your research, please cite the associated research report."
+title: "OBSERVE"
+type: software
+authors:
+  - given-names: Dhruv
+    family-names: Puri
+    affiliation: Independent Researcher
+version: "0.4.0"
+date-released: 2026-12-11
+repository-code: "https://github.com/Dhruvg0/OBSERVE"
+keywords:
+  - Machine Learning
+  - Graph Neural Networks
+  - Anti-Money Laundering
+  - Partial Observability
+  - Negative Results
+  - Reproducible Research
+
+preferred-citation:
+  type: report
+  title: "When Complementary Models Fail to Improve Detection: Graph–Tabular Alert Reallocation under Partial Observability in Anti-Money Laundering"
+  authors:
+    - given-names: Dhruv
+      family-names: Puri
+      affiliation: Independent Researcher
+  year: 2026
+  month: 12
+  institution:
+    name: Independent Research
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25081053"
+  url: "https://doi.org/10.5281/zenodo.25081053"
